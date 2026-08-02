@@ -30,7 +30,7 @@ function tempResidue(directory) {
   return fs.readdirSync(directory).filter((name) => name.endsWith(".tmp"));
 }
 
-test("creates a private topic directory and durable root-owned receipt", (t) => {
+test("creates a private topic directory and a durable owner-only receipt", (t) => {
   const root = privateFixture(t);
   const directory = ensurePrivateRunDirectory(root, "-1001234567890_68060");
   const file = path.join(directory, "job.status.json");
@@ -40,8 +40,8 @@ test("creates a private topic directory and durable root-owned receipt", (t) => 
   assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), receipt());
   assert.equal(fs.statSync(directory).mode & 0o777, 0o700);
   assert.equal(fs.statSync(file).mode & 0o777, 0o600);
-  assert.equal(fs.statSync(file).uid, 0);
-  assert.equal(fs.statSync(file).gid, 0);
+  assert.equal(fs.statSync(file).uid, process.getuid());
+  assert.equal(fs.statSync(file).gid, process.getgid());
   assert.deepEqual(tempResidue(directory), []);
 });
 
@@ -83,10 +83,19 @@ test("rejects unsafe mode and foreign ownership", (t) => {
   assert.throws(() => assertPrivateDirectory(root), /unsafe private directory/);
   fs.chmodSync(root, 0o700);
 
-  if (process.getuid() !== 0) return;
-  fs.chownSync(root, 65534, 65534);
-  assert.throws(() => assertPrivateDirectory(root), /unsafe private directory/);
-  fs.chownSync(root, 0, 0);
+  // Ownership used to be checked by chowning the fixture, which needs root, so on every
+  // unprivileged machine the test returned early and the branch was never exercised. Declaring a
+  // different trusted owner tests the same rejection without privileges.
+  const self = fs.statSync(root);
+  assert.throws(
+    () => assertPrivateDirectory(root, { trustedUid: self.uid + 1 }),
+    /unsafe private directory/,
+  );
+  assert.throws(
+    () => assertPrivateDirectory(root, { trustedGid: self.gid + 1 }),
+    /unsafe private directory/,
+  );
+  assert.equal(assertPrivateDirectory(root), root);
 });
 
 test("rejects a named ACL even when mode bits are 0700", (t) => {
