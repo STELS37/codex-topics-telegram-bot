@@ -1,0 +1,21 @@
+[Unit]
+Description=FreeModel endpoint capability discovery
+After=network-online.target codex-topics-telegram-bot.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/codex-topics-telegram-bot
+ExecStart=/usr/bin/node /opt/codex-topics-telegram-bot/tools/discover-freemodel-endpoints.js
+Environment=DISCOVERY_BATCH_SIZE=8
+Environment=DISCOVERY_MAX_ACTIVE_JOBS=2
+Nice=10
+CPUWeight=10
+IOWeight=10
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/codex-topics-telegram-bot/data
+TimeoutStartSec=15min

@@ -1,0 +1,27 @@
+# runtime state — sessions, transcripts, per-topic memory, downloads
+data/
+*.log
+
+# dependencies & build
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# secrets & local configuration
+.env
+.env.*
+!.env.example
+config/*.json
+!config/*.example.json
+
+# editor / agent scratch
+.codegraph/
+.context/
+__pycache__/
+*.pyc
+*.tmp
+*.tmp-*
+*.bak
+*.bak-*
+*.backup-*

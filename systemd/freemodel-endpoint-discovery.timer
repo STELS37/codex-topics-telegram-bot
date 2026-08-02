@@ -1,0 +1,12 @@
+[Unit]
+Description=Periodically discover FreeModel endpoint capabilities
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=20min
+RandomizedDelaySec=3min
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

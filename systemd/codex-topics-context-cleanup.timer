@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily Codex Topics context and storage cleanup
+
+[Timer]
+OnCalendar=*-*-* 04:20:00
+RandomizedDelaySec=20min
+Persistent=true
+AccuracySec=5min
+Unit=codex-topics-context-cleanup.service
+
+[Install]
+WantedBy=timers.target

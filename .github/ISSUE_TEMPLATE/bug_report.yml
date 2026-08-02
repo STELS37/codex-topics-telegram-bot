@@ -1,0 +1,71 @@
+name: Bug report
+description: Something behaves incorrectly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: please check [docs/TROUBLESHOOTING.md](../../docs/TROUBLESHOOTING.md).
+
+        **Never paste your bot token, API keys, or private chat contents.** Redact them.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Send `/new` in a topic
+        2. Ask "..."
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: "`journalctl -u codex-topics-telegram-bot -n 200`, redacted."
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Bot version / commit
+      placeholder: "git rev-parse --short HEAD"
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      placeholder: "node --version"
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent CLI version
+      placeholder: "codex --version (and claude --version if used)"
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine in use
+      options:
+        - Codex CLI (default)
+        - Claude Code
+        - Custom base URL / third-party gateway
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: "`npm run check` passes"
+        - label: "`npm test` passes"
+        - label: I removed all tokens, keys and private data from this report
+          required: true

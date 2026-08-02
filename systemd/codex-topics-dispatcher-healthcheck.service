@@ -1,0 +1,19 @@
+[Unit]
+Description=Codex Topics dispatcher health check with guarded restart
+After=network-online.target codex-topics-telegram-bot.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/opt/codex-topics-telegram-bot
+Environment=DISPATCHER_HEALTHCHECK_URL=http://127.0.0.1:18089/healthz
+Environment=DISPATCHER_HEALTHCHECK_FAILURES=3
+Environment=DISPATCHER_HEALTHCHECK_RESTART_COOLDOWN_MS=600000
+Environment=DISPATCHER_HEALTHCHECK_RESTART_ENABLED=1
+ExecStart=/usr/bin/node /opt/codex-topics-telegram-bot/tools/dispatcher-healthcheck.js
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=90s

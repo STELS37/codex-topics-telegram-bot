@@ -1,0 +1,39 @@
+{
+  "name": "codex-topics-telegram-bot",
+  "version": "1.0.0",
+  "description": "Telegram forum-topic bot that maps each topic to a separate Codex CLI session.",
+  "main": "bot.js",
+  "scripts": {
+    "check": "node --check bot.js && node --check tools/context-storage-cleanup.js",
+    "test": "node --test test/*.test.js",
+    "cleanup:dry-run": "node tools/context-storage-cleanup.js",
+    "cleanup:apply": "node tools/context-storage-cleanup.js --apply",
+    "start": "node bot.js",
+    "lint": "node --check bot.js"
+  },
+  "dependencies": {
+    "node-telegram-bot-api": "^0.66.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/STELS37/codex-topics-telegram-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/STELS37/codex-topics-telegram-bot/issues"
+  },
+  "homepage": "https://github.com/STELS37/codex-topics-telegram-bot#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "telegram",
+    "telegram-bot",
+    "codex",
+    "codex-cli",
+    "openai",
+    "claude",
+    "ai-agent",
+    "forum-topics"
+  ]
+}

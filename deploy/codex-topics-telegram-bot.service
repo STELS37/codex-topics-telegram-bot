@@ -1,0 +1,53 @@
+# Codex Topics Telegram Bot
+#
+#   sudo cp deploy/codex-topics-telegram-bot.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now codex-topics-telegram-bot.service
+#
+# Adjust User/Group, WorkingDirectory and ReadWritePaths to your layout.
+
+[Unit]
+Description=Codex Topics Telegram Bot
+Documentation=https://github.com/STELS37/codex-topics-telegram-bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=codex-bot
+Group=codex-bot
+WorkingDirectory=/opt/codex-topics-telegram-bot
+EnvironmentFile=/etc/codex-topics-telegram-bot.env
+ExecStart=/usr/bin/node /opt/codex-topics-telegram-bot/bot.js
+
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=codex-topics-bot
+
+# --- Hardening -------------------------------------------------------------
+# The agent needs to write to its project directory, so full isolation is not
+# possible. Keep everything else locked down and widen ReadWritePaths only for
+# the directories the agent must actually change.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+
+ReadWritePaths=/opt/codex-topics-telegram-bot/data
+ReadWritePaths=/srv/projects
+ReadWritePaths=/var/lib/codex-bot
+
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

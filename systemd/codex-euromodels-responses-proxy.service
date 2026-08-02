@@ -1,0 +1,24 @@
+[Unit]
+Description=EuroModels Responses API normalizing proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/codex-topics-telegram-bot
+Environment=EUROMODELS_PROXY_HOST=127.0.0.1
+Environment=EUROMODELS_PROXY_PORT=19788
+Environment=EUROMODELS_UPSTREAM_URL=https://euromodels.xyz
+ExecStart=/usr/bin/node /opt/codex-topics-telegram-bot/tools/euromodels-responses-proxy.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/codex-topics-telegram-bot
+
+[Install]
+WantedBy=multi-user.target
